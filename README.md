@@ -56,7 +56,7 @@ preview com proteção automática contra indexação e envio de analytics.
 - `wrangler.jsonc`: configuração do Cloudflare Workers com Static Assets (`./out`).
 
 Os botões de contato abrem o aplicativo de e-mail do visitante em
-`contato@lugaratech.com.br`. Não existe formulário com envio no servidor.
+`contato@amlu.com.br`. Não existe formulário com envio no servidor.
 Não foram incluídos preços, métricas, clientes ou depoimentos não confirmados.
 
 ## Publicação no Cloudflare Workers (Static Assets)

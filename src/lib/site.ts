@@ -26,8 +26,8 @@ export const legalEntity = {
   address:
     'Rua Hermenegildo Martini, 11 - Sala 4D, Jardim das Rosas, Espírito Santo do Pinhal - SP, CEP 13990-000, Brasil',
   cityState: 'Espírito Santo do Pinhal/SP',
-  privacyEmail: 'contato@lptecnologia.com.br',
-  contactEmail: 'contato@lugaratech.com.br',
+  privacyEmail: 'contato@amlu.com.br',
+  contactEmail: 'contato@amlu.com.br',
 } as const;
 
 export const site = {
@@ -38,6 +38,6 @@ export const site = {
   gtmEnabled: !isPreviewBuild && !isGtmDisabled && Boolean(gtmId),
   email: legalEntity.contactEmail,
   privacyEmail: legalEntity.privacyEmail,
-  contact: 'mailto:contato@lugaratech.com.br?subject=Vamos%20conversar%20sobre%20meu%20projeto',
+  contact: 'mailto:contato@amlu.com.br?subject=Vamos%20conversar%20sobre%20meu%20projeto',
   agenda: 'https://agenda.lugaratech.com.br',
 };

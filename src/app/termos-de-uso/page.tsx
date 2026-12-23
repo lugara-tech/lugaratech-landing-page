@@ -121,12 +121,12 @@ export default function TermosDeUsoPage() {
         </p>
         <p>
           <strong>Identificação da empresa:</strong> {legalEntity.legalName}, inscrita no CNPJ nº{' '}
-          {legalEntity.cnpj}, com sede em {legalEntity.address}. Contato jurídico e privacidade:{' '}
+          {legalEntity.cnpj}, com sede em {legalEntity.address}. Contato institucional e
+          privacidade:{' '}
           <a href={`mailto:${legalEntity.privacyEmail}?subject=Termos%20de%20Uso`}>
             {legalEntity.privacyEmail}
-          </a>{' '}
-          | Contato comercial:{' '}
-          <a href={`mailto:${site.email}?subject=Contato%20institucional`}>{site.email}</a>.
+          </a>
+          .
         </p>
         <p>
           Última atualização: <strong>{LEGAL_LAST_UPDATED}</strong>.

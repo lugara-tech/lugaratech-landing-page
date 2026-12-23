@@ -58,14 +58,10 @@ export default function PoliticaDePrivacidadePage() {
             <strong>Sede:</strong> {legalEntity.address}
           </li>
           <li>
-            <strong>Canal para solicitações de privacidade (LGPD):</strong>{' '}
+            <strong>Canal de contato e solicitações de privacidade (LGPD):</strong>{' '}
             <a href={`mailto:${legalEntity.privacyEmail}?subject=Privacidade%20e%20LGPD`}>
               {legalEntity.privacyEmail}
             </a>
-          </li>
-          <li>
-            <strong>Canal de contato comercial institucional:</strong>{' '}
-            <a href={`mailto:${site.email}?subject=Contato%20institucional`}>{site.email}</a>
           </li>
         </ul>
         <p>
