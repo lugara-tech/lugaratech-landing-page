@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import CookiePreferencesButton from '@/components/CookiePreferencesButton';
 import LegalPage, { LEGAL_LAST_UPDATED } from '@/components/LegalPage';
-import { isPreviewBuild, site } from '@/lib/site';
+import { isPreviewBuild, legalEntity, site } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'Política de Cookies — Lugara Tech',
@@ -152,12 +152,15 @@ export default function PoliticaDeCookiesPage() {
       <article className="legal-section">
         <h2>6. Contato e atualização</h2>
         <p>
-          Dúvidas sobre cookies ou privacidade podem ser enviadas para{' '}
-          <a href={`mailto:${site.email}?subject=Pol%C3%ADtica%20de%20Cookies`}>{site.email}</a>.
-          Consulte também a <a href="/politica-de-privacidade/">Política de Privacidade</a>.
+          Dúvidas ou solicitações sobre cookies e privacidade podem ser enviadas para{' '}
+          <a href={`mailto:${legalEntity.privacyEmail}?subject=Pol%C3%ADtica%20de%20Cookies`}>
+            {legalEntity.privacyEmail}
+          </a>
+          . Consulte também a <a href="/politica-de-privacidade/">Política de Privacidade</a>.
         </p>
         <p>
-          Última atualização: <strong>{LEGAL_LAST_UPDATED}</strong>.
+          Controladora: <strong>{legalEntity.legalName}</strong> (CNPJ {legalEntity.cnpj}). Última
+          atualização: <strong>{LEGAL_LAST_UPDATED}</strong>.
         </p>
       </article>
     </LegalPage>

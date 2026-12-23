@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import CookiePreferencesButton from '@/components/CookiePreferencesButton';
 import LegalPage, { LEGAL_LAST_UPDATED } from '@/components/LegalPage';
-import { isPreviewBuild, site } from '@/lib/site';
+import { isPreviewBuild, legalEntity, site } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'Política de Privacidade — Lugara Tech',
@@ -43,27 +43,40 @@ export default function PoliticaDePrivacidadePage() {
       <article className="legal-section">
         <h2>2. Identificação do controlador e canal de privacidade</h2>
         <p>
-          O tratamento de dados descrito nesta página é realizado pela <strong>Lugara Tech</strong>.
+          O tratamento de dados descrito nesta página é realizado por{' '}
+          <strong>{legalEntity.legalName}</strong>, que opera sob a marca institucional{' '}
+          <strong>{legalEntity.brandName}</strong>:
         </p>
         <ul>
           <li>
-            <strong>Razão Social:</strong> [PENDENTE DE CONFIRMAÇÃO JURÍDICA]
+            <strong>Razão Social:</strong> {legalEntity.legalName}
           </li>
           <li>
-            <strong>CNPJ:</strong> [PENDENTE DE CONFIRMAÇÃO JURÍDICA]
+            <strong>CNPJ:</strong> {legalEntity.cnpj}
           </li>
           <li>
-            <strong>Endereço:</strong> [PENDENTE DE CONFIRMAÇÃO JURÍDICA]
+            <strong>Sede:</strong> {legalEntity.address}
           </li>
           <li>
-            <strong>Encarregado pelo Tratamento de Dados Pessoais (DPO):</strong> [PENDENTE DE
-            CONFIRMAÇÃO JURÍDICA]
+            <strong>Canal para solicitações de privacidade (LGPD):</strong>{' '}
+            <a href={`mailto:${legalEntity.privacyEmail}?subject=Privacidade%20e%20LGPD`}>
+              {legalEntity.privacyEmail}
+            </a>
           </li>
           <li>
-            <strong>Canal para solicitações de privacidade:</strong>{' '}
-            <a href={`mailto:${site.email}?subject=Privacidade%20e%20LGPD`}>{site.email}</a>
+            <strong>Canal de contato comercial institucional:</strong>{' '}
+            <a href={`mailto:${site.email}?subject=Contato%20institucional`}>{site.email}</a>
           </li>
         </ul>
+        <p>
+          Quando houver obrigação legal de indicação formal de Encarregado pelo Tratamento de Dados
+          Pessoais (DPO), sua identidade e contato específico serão divulgados nesta página,
+          mantendo-se desde já o canal de comunicação com o titular em{' '}
+          <a href={`mailto:${legalEntity.privacyEmail}?subject=Privacidade%20e%20LGPD`}>
+            {legalEntity.privacyEmail}
+          </a>
+          .
+        </p>
       </article>
 
       <article className="legal-section">
@@ -168,10 +181,10 @@ export default function PoliticaDePrivacidadePage() {
             estritamente necessário à segurança e disponibilidade na infraestrutura Cloudflare.
           </li>
           <li>
-            <strong>Mensagens de e-mail:</strong> conservadas pelo tempo necessário para responder à
-            sua solicitação, conduzir eventual tratativa comercial ou cumprir obrigações legais.
-            [PENDENTE DE CONFIRMAÇÃO JURÍDICA: prazo interno formal de retenção de e-mails
-            comerciais.]
+            <strong>Mensagens de e-mail:</strong> conservadas pelo tempo estritamente necessário
+            para responder à sua solicitação, conduzir eventual tratativa comercial, cumprir
+            obrigações legais ou exercer regularmente direitos, sendo eliminadas ou anonimizadas
+            quando deixarem de ser necessárias a essas finalidades.
           </li>
         </ul>
       </article>
@@ -206,9 +219,12 @@ export default function PoliticaDePrivacidadePage() {
         </ul>
         <p>
           Para exercer seus direitos, envie uma solicitação para{' '}
-          <a href={`mailto:${site.email}?subject=Solicita%C3%A7%C3%A3o%20LGPD`}>{site.email}</a>.
-          Para alterar ou revogar cookies, utilize o botão{' '}
-          <strong>Preferências de cookies</strong> no rodapé do site.
+          <a href={`mailto:${legalEntity.privacyEmail}?subject=Solicita%C3%A7%C3%A3o%20LGPD`}>
+            {legalEntity.privacyEmail}
+          </a>
+          . Poderá ser solicitada confirmação proporcional de identidade para proteção do titular.
+          Para alterar ou revogar cookies, utilize o botão <strong>Preferências de cookies</strong>{' '}
+          no rodapé do site.
         </p>
       </article>
 

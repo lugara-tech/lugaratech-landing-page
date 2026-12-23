@@ -30,6 +30,7 @@ colocado em variáveis `NEXT_PUBLIC_*`. Veja [`.env.example`](./.env.example):
 
 - `NEXT_PUBLIC_SITE_URL`: URL canônica de produção (padrão: `https://lugaratech.com.br`; configurada também no Cloudflare Workers Builds).
 - `NEXT_PUBLIC_GTM_ID`: ID do container Google Tag Manager (padrão: `GTM-KFGZH5GX`).
+- `NEXT_PUBLIC_GTM_ENABLED`: defina como `false` para desativar completamente o carregamento do GTM mesmo em produção (ex.: enquanto a revisão de consent checks no container `GTM-KFGZH5GX` não for concluída).
 - `NEXT_PUBLIC_ALLOW_INDEXING`: defina como `false` em builds manuais de homologação para forçar `noindex` e desativar o GTM.
 
 No Cloudflare Workers Builds, a variável de sistema `WORKERS_CI_BRANCH` é

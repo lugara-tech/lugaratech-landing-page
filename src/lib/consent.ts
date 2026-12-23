@@ -22,6 +22,7 @@ export interface GoogleConsentState {
 
 export interface ApplyConsentOptions {
   gtmId: string;
+  gtmEnabled?: boolean;
   productionHosts: readonly string[];
   isPreviewBuild: boolean;
   previous?: ConsentPreferences | null;
@@ -135,11 +136,13 @@ export function isAllowedProductionHost(
 export function shouldLoadGtm(params: {
   prefs: Pick<ConsentPreferences, 'analytics' | 'marketing'> | null;
   gtmId: string;
+  gtmEnabled?: boolean;
   hostname: string;
   productionHosts: readonly string[];
   isPreviewBuild: boolean;
 }): boolean {
   if (params.isPreviewBuild) return false;
+  if (params.gtmEnabled === false) return false;
   if (!params.gtmId.trim()) return false;
   if (!params.prefs || (!params.prefs.analytics && !params.prefs.marketing)) return false;
   return isAllowedProductionHost(params.hostname, params.productionHosts);
@@ -305,6 +308,7 @@ export function applyConsent(
     shouldLoadGtm({
       prefs,
       gtmId: options.gtmId,
+      gtmEnabled: options.gtmEnabled,
       hostname: w.location.hostname,
       productionHosts: options.productionHosts,
       isPreviewBuild: options.isPreviewBuild,

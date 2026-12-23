@@ -14,12 +14,14 @@ import {
 
 interface CookieConsentProps {
   gtmId: string;
+  gtmEnabled: boolean;
   productionHosts: string[];
   isPreviewBuild: boolean;
 }
 
 export default function CookieConsent({
   gtmId,
+  gtmEnabled,
   productionHosts,
   isPreviewBuild,
 }: CookieConsentProps) {
@@ -40,12 +42,12 @@ export default function CookieConsent({
       setAnalyticsDraft(stored.analytics);
       setMarketingDraft(stored.marketing);
       setShowBanner(false);
-      applyConsent(stored, { gtmId, productionHosts, isPreviewBuild, previous: null });
+      applyConsent(stored, { gtmId, gtmEnabled, productionHosts, isPreviewBuild, previous: null });
     } else {
       setShowBanner(true);
     }
     setReady(true);
-  }, [gtmId, productionHosts, isPreviewBuild]);
+  }, [gtmId, gtmEnabled, productionHosts, isPreviewBuild]);
 
   const openPreferences = useCallback(() => {
     lastFocusedRef.current = document.activeElement as HTMLElement | null;
@@ -116,6 +118,7 @@ export default function CookieConsent({
       window.dispatchEvent(new CustomEvent(CONSENT_UPDATED_EVENT, { detail: next }));
       applyConsent(next, {
         gtmId,
+        gtmEnabled,
         productionHosts,
         isPreviewBuild,
         previous,
@@ -124,7 +127,7 @@ export default function CookieConsent({
         lastFocusedRef.current?.focus();
       });
     },
-    [gtmId, productionHosts, isPreviewBuild, savedPrefs],
+    [gtmId, gtmEnabled, productionHosts, isPreviewBuild, savedPrefs],
   );
 
   if (!ready) return null;

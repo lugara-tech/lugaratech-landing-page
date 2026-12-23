@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import LegalPage, { LEGAL_LAST_UPDATED } from '@/components/LegalPage';
-import { isPreviewBuild, site } from '@/lib/site';
+import { isPreviewBuild, legalEntity, site } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'Termos de Uso — Lugara Tech',
@@ -114,14 +114,19 @@ export default function TermosDeUsoPage() {
           publicação da versão revisada nesta página.
         </p>
         <p>
-          Estes Termos são regidos pelas leis da República Federativa do Brasil.{' '}
-          <strong>Foro eleito:</strong> [PENDENTE DE CONFIRMAÇÃO JURÍDICA: Comarca/UF], ressalvado
-          o foro privilegiado aplicável ao consumidor quando pertinente.
+          Estes Termos são regidos pelas leis da República Federativa do Brasil. Nas relações
+          empresariais em que a eleição seja legalmente válida, fica eleito o foro da Comarca de{' '}
+          <strong>{legalEntity.cityState}</strong>, preservados os foros assegurados ao consumidor e
+          demais competências legais.
         </p>
         <p>
-          <strong>Identificação da empresa:</strong> [PENDENTE DE CONFIRMAÇÃO JURÍDICA: Razão
-          Social, CNPJ e endereço]. Contato:{' '}
-          <a href={`mailto:${site.email}?subject=Termos%20de%20Uso`}>{site.email}</a>.
+          <strong>Identificação da empresa:</strong> {legalEntity.legalName}, inscrita no CNPJ nº{' '}
+          {legalEntity.cnpj}, com sede em {legalEntity.address}. Contato jurídico e privacidade:{' '}
+          <a href={`mailto:${legalEntity.privacyEmail}?subject=Termos%20de%20Uso`}>
+            {legalEntity.privacyEmail}
+          </a>{' '}
+          | Contato comercial:{' '}
+          <a href={`mailto:${site.email}?subject=Contato%20institucional`}>{site.email}</a>.
         </p>
         <p>
           Última atualização: <strong>{LEGAL_LAST_UPDATED}</strong>.

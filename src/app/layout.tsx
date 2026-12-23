@@ -56,6 +56,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         {children}
         <CookieConsent
           gtmId={site.gtmId}
+          gtmEnabled={site.gtmEnabled}
           productionHosts={site.productionHosts}
           isPreviewBuild={isPreviewBuild}
         />

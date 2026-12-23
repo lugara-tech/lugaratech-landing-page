@@ -301,3 +301,30 @@ test('8. Bloqueio de GTM em localhost, workers.dev e builds de preview mesmo apo
   assert.equal(previewRes.gtmLoaded, false);
   assert.equal(prodHostPreviewBuild.scripts.length, 0);
 });
+
+test('9. Kill-switch NEXT_PUBLIC_GTM_ENABLED=false bloqueia GTM em producao mesmo apos aceitar tudo', () => {
+  const acceptAll = createConsentPreferences({ analytics: true, marketing: true });
+  const env = createMockEnv('lugaratech.com.br');
+
+  const res = applyConsent(
+    acceptAll,
+    {
+      gtmId: GTM_ID,
+      gtmEnabled: false,
+      productionHosts: PROD_HOSTS,
+      isPreviewBuild: false,
+      previous: null,
+    },
+    env.win,
+    env.doc,
+  );
+
+  assert.equal(res.gtmLoaded, false);
+  assert.equal(env.scripts.length, 0);
+  assert.deepEqual(res.consentState, {
+    analytics_storage: 'granted',
+    ad_storage: 'granted',
+    ad_user_data: 'granted',
+    ad_personalization: 'granted',
+  });
+});
