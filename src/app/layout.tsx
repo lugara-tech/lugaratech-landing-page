@@ -1,28 +1,41 @@
 import type { Metadata } from 'next';
 import { Plus_Jakarta_Sans } from 'next/font/google';
-import { site } from '@/lib/site';
+import { isPreviewBuild, site } from '@/lib/site';
 import './globals.css';
 
-const GTM_ID = 'GTM-KFGZH5GX';
-
 const font = Plus_Jakarta_Sans({ subsets: ['latin'], variable: '--font-jakarta', display: 'swap' });
+
+const shouldRenderGtm = !isPreviewBuild && Boolean(site.gtmId);
+
+const gtmBootstrapScript = shouldRenderGtm
+  ? `(function(w,d,s,l,i){var h=${JSON.stringify(site.productionHosts)};if(h.indexOf(w.location.hostname)===-1)return;w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});w.gtag=w.gtag||function(){w[l].push(arguments);};w.gtag('js',new Date());var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer',${JSON.stringify(site.gtmId)});`
+  : '';
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: 'Lugara Tech — Tecnologia que move o seu negócio',
   description: 'Desenvolvimento de sistemas, e-commerce, integrações e produtos SaaS. Da primeira ideia à evolução da sua operação, conte com a Lugara Tech.',
   alternates: { canonical: '/' },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
-    },
-  },
+  robots: isPreviewBuild
+    ? {
+        index: false,
+        follow: false,
+        googleBot: {
+          index: false,
+          follow: false,
+        },
+      }
+    : {
+        index: true,
+        follow: true,
+        googleBot: {
+          index: true,
+          follow: true,
+          'max-video-preview': -1,
+          'max-image-preview': 'large',
+          'max-snippet': -1,
+        },
+      },
   openGraph: {
     type: 'website',
     locale: 'pt_BR',
@@ -39,25 +52,21 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="pt-BR" className={font.variable}>
       <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `window.dataLayer = window.dataLayer || [];
-window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());`,
-          }}
-        />
-        <script async src={`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`} />
+        {shouldRenderGtm && (
+          <script dangerouslySetInnerHTML={{ __html: gtmBootstrapScript }} />
+        )}
       </head>
       <body>
-        <noscript>
-          <iframe
-            src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
-            height="0"
-            width="0"
-            style={{ display: 'none', visibility: 'hidden' }}
-          />
-        </noscript>
+        {shouldRenderGtm && (
+          <noscript>
+            <iframe
+              src={`https://www.googletagmanager.com/ns.html?id=${site.gtmId}`}
+              height="0"
+              width="0"
+              style={{ display: 'none', visibility: 'hidden' }}
+            />
+          </noscript>
+        )}
         {children}
       </body>
     </html>
