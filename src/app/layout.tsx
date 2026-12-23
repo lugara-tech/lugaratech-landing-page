@@ -1,15 +1,13 @@
 import type { Metadata } from 'next';
 import { Plus_Jakarta_Sans } from 'next/font/google';
+import CookieConsent from '@/components/CookieConsent';
+import { buildConsentDefaultScript } from '@/lib/consent';
 import { isPreviewBuild, site } from '@/lib/site';
 import './globals.css';
 
 const font = Plus_Jakarta_Sans({ subsets: ['latin'], variable: '--font-jakarta', display: 'swap' });
 
-const shouldRenderGtm = !isPreviewBuild && Boolean(site.gtmId);
-
-const gtmBootstrapScript = shouldRenderGtm
-  ? `(function(w,d,s,l,i){var h=${JSON.stringify(site.productionHosts)};if(h.indexOf(w.location.hostname)===-1)return;w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});w.gtag=w.gtag||function(){w[l].push(arguments);};w.gtag('js',new Date());var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer',${JSON.stringify(site.gtmId)});`
-  : '';
+const consentDefaultScript = buildConsentDefaultScript();
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -52,22 +50,15 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="pt-BR" className={font.variable}>
       <head>
-        {shouldRenderGtm && (
-          <script dangerouslySetInnerHTML={{ __html: gtmBootstrapScript }} />
-        )}
+        <script dangerouslySetInnerHTML={{ __html: consentDefaultScript }} />
       </head>
       <body>
-        {shouldRenderGtm && (
-          <noscript>
-            <iframe
-              src={`https://www.googletagmanager.com/ns.html?id=${site.gtmId}`}
-              height="0"
-              width="0"
-              style={{ display: 'none', visibility: 'hidden' }}
-            />
-          </noscript>
-        )}
         {children}
+        <CookieConsent
+          gtmId={site.gtmId}
+          productionHosts={site.productionHosts}
+          isPreviewBuild={isPreviewBuild}
+        />
       </body>
     </html>
   );

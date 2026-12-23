@@ -6,7 +6,8 @@
     "dev": "next dev -H 0.0.0.0 -p 3002",
     "build": "next build",
     "start": "serve out -l 3002",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/consent.test.ts"
   },
   "dependencies": {
     "lucide-react": "^0.483.0",

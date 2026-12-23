@@ -14,6 +14,7 @@ npm ci
 npm run dev
 # http://localhost:3002
 npm run typecheck
+npm test
 npm run build
 npm start
 ```
@@ -38,7 +39,9 @@ preview com proteção automática contra indexação e envio de analytics.
 ## Conteúdo e arquitetura
 
 - `src/app/page.tsx`: seções, serviços, demonstração ilustrativa do Agenda e FAQ.
-- `src/app/layout.tsx`: metadados, Open Graph, canonical, diretivas `robots` e carregamento do GTM protegido por ambiente/hostname.
+- `src/app/layout.tsx`: metadados, Open Graph, canonical, diretivas `robots`, estado inicial negado do Google Consent Mode v2 Basic e montagem do gerenciador de cookies.
+- `src/lib/consent.ts` e `src/components/CookieConsent.tsx`: banner LGPD, modal de preferências acessível por teclado, persistência local (`lugara_cookie_consent`), carregamento sob demanda do `GTM-KFGZH5GX` sem duplicação, revogação e limpeza de cookies não essenciais.
+- `src/app/politica-de-privacidade/`, `src/app/politica-de-cookies/` e `src/app/termos-de-uso/`: páginas públicas de privacidade e uso da landing page institucional (com links no rodapé e no `sitemap.xml`).
 - `src/app/robots.ts` e `src/app/sitemap.ts`: geração estática de `/robots.txt` e `/sitemap.xml`.
 - `src/app/globals.css`: paleta, layout responsivo e movimento reduzido.
 - `src/components/Header.tsx`: navegação e menu móvel.
@@ -81,6 +84,7 @@ e [`public/_redirects`](./public/_redirects).
 ```sh
 npm ci
 npm run typecheck
+npm test
 npm run build
 # Validar empacotamento, _headers e _redirects sem publicar:
 npx wrangler deploy --dry-run
@@ -91,6 +95,10 @@ npx wrangler dev
 ### Domínio customizado, SEO e Analytics
 
 - **SEO em produção**: `robots.txt` libera `Allow: /` e aponta para `sitemap.xml`; `<meta name="robots">` e `googlebot` liberam `index, follow`.
+- **Privacidade, LGPD e Consent Mode v2 Basic**:
+  - Estado inicial negado (`analytics_storage`, `ad_storage`, `ad_user_data`, `ad_personalization` = `denied`).
+  - `gtm.js` e o iframe `noscript` não são carregados antes do consentimento explícito em Analytics ou Marketing (e continuam bloqueados em `localhost`, `*.workers.dev` e builds de preview).
+  - O link **Preferências de cookies** no rodapé permite alterar ou revogar a escolha a qualquer momento.
 - **Proteção de preview/homologação**:
   - Builds de branches diferentes de `main` geram `robots.txt` com `Disallow: /`, `<meta name="robots" content="noindex, nofollow">`, `sitemap.xml` vazio e removem o GTM.
   - `public/_headers` aplica `X-Robots-Tag: noindex, nofollow` em URLs `*.workers.dev`.
