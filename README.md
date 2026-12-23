@@ -27,7 +27,7 @@ estático localmente na porta `3002`.
 Nenhuma variável é obrigatória para o build padrão e **nenhum segredo** deve ser
 colocado em variáveis `NEXT_PUBLIC_*`. Veja [`.env.example`](./.env.example):
 
-- `NEXT_PUBLIC_SITE_URL`: URL canônica de produção (padrão: `https://www.lugaratech.com.br`; defina `https://lugaratech.com.br` se o canônico for o domínio raiz sem `www`).
+- `NEXT_PUBLIC_SITE_URL`: URL canônica de produção (padrão: `https://lugaratech.com.br`; configurada também no Cloudflare Workers Builds).
 - `NEXT_PUBLIC_GTM_ID`: ID do container Google Tag Manager (padrão: `GTM-KFGZH5GX`).
 - `NEXT_PUBLIC_ALLOW_INDEXING`: defina como `false` em builds manuais de homologação para forçar `noindex` e desativar o GTM.
 
@@ -95,7 +95,7 @@ npx wrangler dev
   - Builds de branches diferentes de `main` geram `robots.txt` com `Disallow: /`, `<meta name="robots" content="noindex, nofollow">`, `sitemap.xml` vazio e removem o GTM.
   - `public/_headers` aplica `X-Robots-Tag: noindex, nofollow` em URLs `*.workers.dev`.
   - Mesmo em produção, o bootstrap do GTM (`GTM-KFGZH5GX`) verifica `window.location.hostname` contra a allowlist (`lugaratech.com.br` e `www.lugaratech.com.br`), impedindo disparos em `localhost` ou URLs de preview.
-- **Domínio canônico (`www` vs raiz)**: configure o domínio principal como Custom Domain no Worker e crie uma **Redirect Rule (301)** no Cloudflare redirecionando o domínio secundário (`www` → raiz ou raiz → `www`) de forma alinhada com `NEXT_PUBLIC_SITE_URL`.
+- **Domínio canônico (`lugaratech.com.br` sem `www`)**: configure `lugaratech.com.br` como Custom Domain no Worker, defina `NEXT_PUBLIC_SITE_URL=https://lugaratech.com.br` nas build variables e crie uma **Redirect Rule (301)** no Cloudflare redirecionando `www.lugaratech.com.br` → `https://lugaratech.com.br`.
 - O domínio do Lugara Agenda (`https://agenda.lugaratech.com.br`) permanece independente.
 
 ## Rollback temporário (Docker / Dokploy)

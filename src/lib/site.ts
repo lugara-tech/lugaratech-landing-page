@@ -1,5 +1,5 @@
 const PRODUCTION_BRANCH = 'main';
-const DEFAULT_SITE_URL = 'https://www.lugaratech.com.br';
+const DEFAULT_SITE_URL = 'https://lugaratech.com.br';
 const DEFAULT_GTM_ID = 'GTM-KFGZH5GX';
 
 function normalizeUrl(raw?: string): string {
